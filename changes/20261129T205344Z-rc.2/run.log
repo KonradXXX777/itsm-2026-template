@@ -1,0 +1,72 @@
+20:53:44 candidate itsmlab.local/lab6-candidate:e468081be5b5, stable ghcr.io/swasik/svcdesk-v2-seeded:2.0.0, strategy flag
+20:53:44 config: SLO window 30d; availability 0.99 (max burn 8); latency 0.99 under 0.2s (max burn 12); min_requests 150; interval 2s; timeout 155s; steps 10 35 % for 42 22 s
+20:53:44 Prometheus http://prometheus:9090; Caddy admin http://edge:2019
+20:53:44 action [closed-loop] Apply Caddy weights 100 0 0 and read back the result
+20:53:44 weights now 100 0 0
+20:53:44 action [read-only] Read the stable search count, 5xx and latency histogram over the recent 15 seconds
+20:53:44 stable window: completed=599.9999999999999 failed=3.2142857142857144 fast=599.9999999999999
+20:53:44 action [closed-loop] Apply svcdesk-2-1 at 0 percent through flagd
+ itsmlab6-b2a3ce02-flagd-1 Copying /tmp/itsmlab6-1g4gv9ns/run-6-rc.2/record/.flags.AS0eMN to itsmlab6-b2a3ce02-flagd-1:/etc/flagd/flags.json
+ itsmlab6-b2a3ce02-flagd-1 Copied /tmp/itsmlab6-1g4gv9ns/run-6-rc.2/record/.flags.AS0eMN to itsmlab6-b2a3ce02-flagd-1:/etc/flagd/flags.json
+20:53:44 action [read-only] Verify the terminal feature flag state through OFREP
+20:53:45 action [approve-then-act] Start the authorized candidate at zero user weight
+ Container itsmlab6-b2a3ce02-svcdesk-canary-1 Recreate 
+ Container itsmlab6-b2a3ce02-svcdesk-canary-1 Recreated 
+ Container itsmlab6-b2a3ce02-svcdesk-canary-1 Starting 
+ Container itsmlab6-b2a3ce02-svcdesk-canary-1 Started 
+ Container itsmlab6-b2a3ce02-svcdesk-canary-1 Waiting 
+ Container itsmlab6-b2a3ce02-svcdesk-canary-1 Healthy 
+20:53:46 svcdesk-canary runs itsmlab.local/lab6-candidate:e468081be5b5
+20:53:46 action [read-only] Wait for a successful Prometheus scrape after candidate startup
+20:53:46 action [closed-loop] Apply Caddy weights 0 100 0 and read back the result
+20:53:46 weights now 0 100 0
+20:53:46 action [read-only] Capture the Prometheus counter baseline before flag
+20:53:46 action [closed-loop] Apply svcdesk-2-1 at 10 percent through flagd
+ itsmlab6-b2a3ce02-flagd-1 Copying /tmp/itsmlab6-1g4gv9ns/run-6-rc.2/record/.flags.RyFpKt to itsmlab6-b2a3ce02-flagd-1:/etc/flagd/flags.json
+ itsmlab6-b2a3ce02-flagd-1 Copied /tmp/itsmlab6-1g4gv9ns/run-6-rc.2/record/.flags.RyFpKt to itsmlab6-b2a3ce02-flagd-1:/etc/flagd/flags.json
+20:53:48 action [read-only] Read Prometheus in flag: completed=0, 5xx=0, over 0.2s=0
+20:53:50 action [read-only] Read Prometheus in flag: completed=8, 5xx=0, over 0.2s=0
+20:53:52 action [read-only] Read Prometheus in flag: completed=18, 5xx=0, over 0.2s=0
+20:53:54 action [read-only] Read Prometheus in flag: completed=27, 5xx=0, over 0.2s=0
+20:53:56 action [read-only] Read Prometheus in flag: completed=35, 5xx=0, over 0.2s=0
+20:53:58 action [read-only] Read Prometheus in flag: completed=44, 5xx=0, over 0.2s=0
+20:54:00 action [read-only] Read Prometheus in flag: completed=49, 5xx=0, over 0.2s=0
+20:54:02 action [read-only] Read Prometheus in flag: completed=55, 5xx=0, over 0.2s=0
+20:54:04 action [read-only] Read Prometheus in flag: completed=63, 5xx=0, over 0.2s=0
+20:54:06 action [read-only] Read Prometheus in flag: completed=73, 5xx=0, over 0.2s=0
+20:54:08 action [read-only] Read Prometheus in flag: completed=83, 5xx=0, over 0.2s=0
+20:54:11 action [read-only] Read Prometheus in flag: completed=97, 5xx=0, over 0.2s=0
+20:54:13 action [read-only] Read Prometheus in flag: completed=108, 5xx=0, over 0.2s=0
+20:54:15 action [read-only] Read Prometheus in flag: completed=114, 5xx=0, over 0.2s=0
+20:54:17 action [read-only] Read Prometheus in flag: completed=125, 5xx=0, over 0.2s=0
+20:54:19 action [read-only] Read Prometheus in flag: completed=136, 5xx=0, over 0.2s=0
+20:54:21 action [read-only] Read Prometheus in flag: completed=147, 5xx=0, over 0.2s=0
+20:54:23 action [read-only] Read Prometheus in flag: completed=165, 5xx=0, over 0.2s=0
+20:54:25 action [read-only] Read Prometheus in flag: completed=175, 5xx=0, over 0.2s=0
+20:54:27 action [read-only] Read Prometheus in flag: completed=191, 5xx=0, over 0.2s=0
+20:54:29 action [read-only] Read Prometheus in flag: completed=199, 5xx=0, over 0.2s=0
+20:54:31 action [read-only] Read Prometheus in flag: completed=200, 5xx=0, over 0.2s=0
+20:54:31 action [closed-loop] Pass flag with 200 completed searches within both limits
+20:54:31 action [read-only] Capture the Prometheus counter baseline before flag
+20:54:31 action [closed-loop] Apply svcdesk-2-1 at 35 percent through flagd
+ itsmlab6-b2a3ce02-flagd-1 Copying /tmp/itsmlab6-1g4gv9ns/run-6-rc.2/record/.flags.nikoLG to itsmlab6-b2a3ce02-flagd-1:/etc/flagd/flags.json
+ itsmlab6-b2a3ce02-flagd-1 Copied /tmp/itsmlab6-1g4gv9ns/run-6-rc.2/record/.flags.nikoLG to itsmlab6-b2a3ce02-flagd-1:/etc/flagd/flags.json
+20:54:33 action [read-only] Read Prometheus in flag: completed=21, 5xx=0, over 0.2s=0
+20:54:35 action [read-only] Read Prometheus in flag: completed=49, 5xx=0, over 0.2s=0
+20:54:37 action [read-only] Read Prometheus in flag: completed=79, 5xx=0, over 0.2s=0
+20:54:39 action [read-only] Read Prometheus in flag: completed=114, 5xx=0, over 0.2s=0
+20:54:41 action [read-only] Read Prometheus in flag: completed=142, 5xx=0, over 0.2s=0
+20:54:43 action [read-only] Read Prometheus in flag: completed=169, 5xx=0, over 0.2s=0
+20:54:45 action [read-only] Read Prometheus in flag: completed=188, 5xx=0, over 0.2s=0
+20:54:47 action [read-only] Read Prometheus in flag: completed=221, 5xx=0, over 0.2s=0
+20:54:49 action [read-only] Read Prometheus in flag: completed=243, 5xx=0, over 0.2s=0
+20:54:51 action [read-only] Read Prometheus in flag: completed=273, 5xx=0, over 0.2s=0
+20:54:53 action [read-only] Read Prometheus in flag: completed=305, 5xx=0, over 0.2s=0
+20:54:55 action [read-only] Read Prometheus in flag: completed=332, 5xx=0, over 0.2s=0
+20:54:55 action [closed-loop] Pass flag with 332 completed searches within both limits
+20:54:55 action [closed-loop] Apply svcdesk-2-1 at 100 percent through flagd
+ itsmlab6-b2a3ce02-flagd-1 Copying /tmp/itsmlab6-1g4gv9ns/run-6-rc.2/record/.flags.Adizyh to itsmlab6-b2a3ce02-flagd-1:/etc/flagd/flags.json
+ itsmlab6-b2a3ce02-flagd-1 Copied /tmp/itsmlab6-1g4gv9ns/run-6-rc.2/record/.flags.Adizyh to itsmlab6-b2a3ce02-flagd-1:/etc/flagd/flags.json
+20:54:55 action [read-only] Verify the terminal feature flag state through OFREP
+20:54:56 record: /tmp/itsmlab6-1g4gv9ns/run-6-rc.2/record/CHANGE.md
+20:54:56 outcome: promoted - All configured phases met the sample size, progress and SLO burn limits (72 s)

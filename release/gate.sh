@@ -55,7 +55,7 @@ flag_value() {
     -H 'Content-Type: application/json' \
     --data-binary "{\"context\":{\"targetingKey\":\"$key\"}}" \
     "http://flagd:8016/ofrep/v1/evaluate/flags/$FLAG_NAME" |
-    jq -r 'select(.value | type == "boolean") | .value'
+    jq -er 'select(.reason == "STATIC" and (.value | type == "boolean")) | .value | tostring'
 }
 
 set_flag_percent() {

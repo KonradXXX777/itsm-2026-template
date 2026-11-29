@@ -1,0 +1,34 @@
+20:47:01 candidate itsmlab.local/lab6-candidate:a6281c8909f6, stable ghcr.io/swasik/svcdesk-v2-seeded:2.0.0, strategy canary
+20:47:01 config: SLO window 30d; availability 0.99 (max burn 8); latency 0.99 under 0.2s (max burn 12); min_requests 150; interval 2s; timeout 155s; steps 10 35 % for 42 22 s
+20:47:01 Prometheus http://prometheus:9090; Caddy admin http://edge:2019
+20:47:01 action [closed-loop] Apply Caddy weights 100 0 0 and read back the result
+20:47:01 weights now 100 0 0
+20:47:01 action [read-only] Read the stable search count, 5xx and latency histogram over the recent 15 seconds
+20:47:01 stable window: completed=601.25 failed=0 fast=601.25
+20:47:01 action [closed-loop] Apply svcdesk-2-1 at 100 percent through flagd
+ itsmlab6-b2a3ce02-flagd-1 Copying /tmp/itsmlab6-1g4gv9ns/run-1-rc.1/record/.flags.b6dJxl to itsmlab6-b2a3ce02-flagd-1:/etc/flagd/flags.json
+ itsmlab6-b2a3ce02-flagd-1 Copied /tmp/itsmlab6-1g4gv9ns/run-1-rc.1/record/.flags.b6dJxl to itsmlab6-b2a3ce02-flagd-1:/etc/flagd/flags.json
+20:47:01 action [read-only] Verify the terminal feature flag state through OFREP
+20:47:01 action [approve-then-act] Start the authorized candidate at zero user weight
+ Container itsmlab6-b2a3ce02-svcdesk-canary-1 Recreate 
+ Container itsmlab6-b2a3ce02-svcdesk-canary-1 Recreated 
+ Container itsmlab6-b2a3ce02-svcdesk-canary-1 Starting 
+ Container itsmlab6-b2a3ce02-svcdesk-canary-1 Started 
+ Container itsmlab6-b2a3ce02-svcdesk-canary-1 Waiting 
+ Container itsmlab6-b2a3ce02-svcdesk-canary-1 Healthy 
+20:47:02 svcdesk-canary runs itsmlab.local/lab6-candidate:a6281c8909f6
+20:47:02 action [read-only] Wait for a successful Prometheus scrape after candidate startup
+20:47:02 action [read-only] Capture the Prometheus counter baseline before shadow
+20:47:02 action [closed-loop] Apply Caddy weights 0 0 100 and read back the result
+20:47:02 weights now 0 0 100
+20:47:02 action [read-only] Read Prometheus in shadow: completed=0, 5xx=0, over 0.2s=0
+20:47:04 action [read-only] Read Prometheus in shadow: completed=24, 5xx=0, over 0.2s=0
+20:47:06 action [read-only] Read Prometheus in shadow: completed=40, 5xx=0, over 0.2s=0
+20:47:08 action [read-only] Read Prometheus in shadow: completed=40, 5xx=0, over 0.2s=0
+20:47:11 action [read-only] Read Prometheus in shadow: completed=40, 5xx=0, over 0.2s=0
+20:47:13 action [read-only] Read Prometheus in shadow: completed=40, 5xx=0, over 0.2s=0
+20:47:13 rollback: No observed search progress for at least 7s in shadow
+20:47:13 action [closed-loop] Apply Caddy weights 100 0 0 and read back the result
+20:47:13 weights now 100 0 0
+20:47:13 record: /tmp/itsmlab6-1g4gv9ns/run-1-rc.1/record/CHANGE.md
+20:47:13 outcome: rolled-back - No observed search progress for at least 7s in shadow (12 s)

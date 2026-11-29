@@ -1,0 +1,46 @@
+20:52:25 candidate itsmlab.local/lab6-candidate:a6281c8909f6, stable ghcr.io/swasik/svcdesk-v2-seeded:2.0.0, strategy flag
+20:52:25 config: SLO window 30d; availability 0.99 (max burn 8); latency 0.99 under 0.2s (max burn 12); min_requests 150; interval 2s; timeout 155s; steps 10 35 % for 42 22 s
+20:52:25 Prometheus http://prometheus:9090; Caddy admin http://edge:2019
+20:52:25 action [closed-loop] Apply Caddy weights 100 0 0 and read back the result
+20:52:25 weights now 100 0 0
+20:52:25 action [read-only] Read the stable search count, 5xx and latency histogram over the recent 15 seconds
+20:52:25 stable window: completed=602.0998500107135 failed=1.0713520462824082 fast=602.0998500107135
+20:52:25 action [closed-loop] Apply svcdesk-2-1 at 0 percent through flagd
+ itsmlab6-b2a3ce02-flagd-1 Copying /tmp/itsmlab6-1g4gv9ns/run-5-rc.1/record/.flags.rnNQMV to itsmlab6-b2a3ce02-flagd-1:/etc/flagd/flags.json
+ itsmlab6-b2a3ce02-flagd-1 Copied /tmp/itsmlab6-1g4gv9ns/run-5-rc.1/record/.flags.rnNQMV to itsmlab6-b2a3ce02-flagd-1:/etc/flagd/flags.json
+20:52:25 action [read-only] Verify the terminal feature flag state through OFREP
+20:52:26 action [approve-then-act] Start the authorized candidate at zero user weight
+ Container itsmlab6-b2a3ce02-svcdesk-canary-1 Recreate 
+ Container itsmlab6-b2a3ce02-svcdesk-canary-1 Recreated 
+ Container itsmlab6-b2a3ce02-svcdesk-canary-1 Starting 
+ Container itsmlab6-b2a3ce02-svcdesk-canary-1 Started 
+ Container itsmlab6-b2a3ce02-svcdesk-canary-1 Waiting 
+ Container itsmlab6-b2a3ce02-svcdesk-canary-1 Healthy 
+20:52:27 svcdesk-canary runs itsmlab.local/lab6-candidate:a6281c8909f6
+20:52:27 action [read-only] Wait for a successful Prometheus scrape after candidate startup
+20:52:27 action [closed-loop] Apply Caddy weights 0 100 0 and read back the result
+20:52:27 weights now 0 100 0
+20:52:27 action [read-only] Capture the Prometheus counter baseline before flag
+20:52:27 action [closed-loop] Apply svcdesk-2-1 at 10 percent through flagd
+ itsmlab6-b2a3ce02-flagd-1 Copying /tmp/itsmlab6-1g4gv9ns/run-5-rc.1/record/.flags.5j9DXI to itsmlab6-b2a3ce02-flagd-1:/etc/flagd/flags.json
+ itsmlab6-b2a3ce02-flagd-1 Copied /tmp/itsmlab6-1g4gv9ns/run-5-rc.1/record/.flags.5j9DXI to itsmlab6-b2a3ce02-flagd-1:/etc/flagd/flags.json
+20:52:29 action [read-only] Read Prometheus in flag: completed=0, 5xx=0, over 0.2s=0
+20:52:31 action [read-only] Read Prometheus in flag: completed=7, 5xx=0, over 0.2s=0
+20:52:33 action [read-only] Read Prometheus in flag: completed=17, 5xx=0, over 0.2s=0
+20:52:35 action [read-only] Read Prometheus in flag: completed=26, 5xx=0, over 0.2s=0
+20:52:37 action [read-only] Read Prometheus in flag: completed=30, 5xx=0, over 0.2s=0
+20:52:39 action [read-only] Read Prometheus in flag: completed=36, 5xx=0, over 0.2s=0
+20:52:41 action [read-only] Read Prometheus in flag: completed=40, 5xx=0, over 0.2s=0
+20:52:43 action [read-only] Read Prometheus in flag: completed=40, 5xx=0, over 0.2s=0
+20:52:45 action [read-only] Read Prometheus in flag: completed=40, 5xx=0, over 0.2s=0
+20:52:47 action [read-only] Read Prometheus in flag: completed=40, 5xx=0, over 0.2s=0
+20:52:49 action [read-only] Read Prometheus in flag: completed=40, 5xx=0, over 0.2s=0
+20:52:49 rollback: No observed search progress for at least 7s in flag
+20:52:49 action [closed-loop] Apply Caddy weights 100 0 0 and read back the result
+20:52:49 weights now 100 0 0
+20:52:49 action [closed-loop] Apply svcdesk-2-1 at 0 percent through flagd
+ itsmlab6-b2a3ce02-flagd-1 Copying /tmp/itsmlab6-1g4gv9ns/run-5-rc.1/record/.flags.Noa4XY to itsmlab6-b2a3ce02-flagd-1:/etc/flagd/flags.json
+ itsmlab6-b2a3ce02-flagd-1 Copied /tmp/itsmlab6-1g4gv9ns/run-5-rc.1/record/.flags.Noa4XY to itsmlab6-b2a3ce02-flagd-1:/etc/flagd/flags.json
+20:52:49 action [read-only] Verify the terminal feature flag state through OFREP
+20:52:49 record: /tmp/itsmlab6-1g4gv9ns/run-5-rc.1/record/CHANGE.md
+20:52:49 outcome: rolled-back - No observed search progress for at least 7s in flag (25 s)
