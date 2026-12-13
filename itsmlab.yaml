@@ -1,5 +1,5 @@
 # itsmlab.yaml - read by the checker (itsmlab) and by the wrappers itsmlab.sh / itsmlab.ps1.
-lab: 6                                   # the lab this repository is currently submitting
+lab: 7                                   # the lab this repository is currently submitting
 login: KonradXXX777                      # must match the account opening the receipt
 baselines: {lab3: student, lab4: student}  # use the accepted SLO and postmortem
 repository: "KonradXXX777/itsm-2026-template" # public GitHub repository used for course receipts

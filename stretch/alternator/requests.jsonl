@@ -1,0 +1,8 @@
+{"target":"DynamoDB_20120810.CreateTable","body":{"TableName":"desk_history","BillingMode":"PAY_PER_REQUEST","AttributeDefinitions":[{"AttributeName":"ticket","AttributeType":"S"},{"AttributeName":"step_no","AttributeType":"N"}],"KeySchema":[{"AttributeName":"ticket","KeyType":"HASH"},{"AttributeName":"step_no","KeyType":"RANGE"}]}}
+{"target":"DynamoDB_20120810.PutItem","body":{"TableName":"desk_history","Item":{"ticket":{"S":"SD-7"},"step_no":{"N":"1"},"phase":{"S":"created"}},"ConditionExpression":"attribute_not_exists(ticket)"}}
+{"target":"DynamoDB_20120810.PutItem","body":{"TableName":"desk_history","Item":{"ticket":{"S":"SD-8"},"step_no":{"N":"1"},"phase":{"S":"created"}}}}
+{"target":"DynamoDB_20120810.PutItem","body":{"TableName":"desk_history","Item":{"ticket":{"S":"SD-7"},"step_no":{"N":"2"},"phase":{"S":"acknowledged"}},"ConditionExpression":"attribute_not_exists(ticket)"}}
+{"target":"DynamoDB_20120810.PutItem","body":{"TableName":"desk_history","Item":{"ticket":{"S":"SD-7"},"step_no":{"N":"3"},"phase":{"S":"resolved"}},"ConditionExpression":"attribute_not_exists(ticket)"}}
+{"target":"DynamoDB_20120810.GetItem","body":{"TableName":"desk_history","Key":{"ticket":{"S":"SD-7"},"step_no":{"N":"2"}},"ConsistentRead":true}}
+{"target":"DynamoDB_20120810.Query","body":{"TableName":"desk_history","KeyConditionExpression":"ticket = :t AND step_no >= :s","ExpressionAttributeValues":{":t":{"S":"SD-7"},":s":{"N":"2"}},"ConsistentRead":true,"ScanIndexForward":false}}
+{"target":"DynamoDB_20120810.DeleteTable","body":{"TableName":"desk_history"}}
